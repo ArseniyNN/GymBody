@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="GymBody.Api/GymBody.Api.csproj" />
+  <Project Path="GymBody.Application/GymBody.Application.csproj" />
+  <Project Path="GymBody.Domain/GymBody.Domain.csproj" />
+  <Project Path="GymBody.Infrastructure/GymBody.Infrastructure.csproj" />
+</Solution>
