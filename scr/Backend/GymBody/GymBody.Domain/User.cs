@@ -13,6 +13,10 @@ namespace GymBody.Domain
         public UserProfile? UserProfile { get; set; }
         public ICollection<Follow> Following { get; set; } = new List<Follow>();
         public ICollection<Follow> Followers { get; set; } = new List<Follow>();
+        public ICollection<PhotoPost> PhotoPosts {  get; set; } = new List<PhotoPost>();
+        public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
+        public ICollection<BodyMeasurement> BodyMeasurements { get; set; } = new List<BodyMeasurement>();
+        public ICollection<BodyWeightEntry> BodyWeightEntries { get; set; } = new List<BodyWeightEntry>();
 
     }
 }
