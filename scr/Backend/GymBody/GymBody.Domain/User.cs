@@ -17,6 +17,7 @@ namespace GymBody.Domain
         public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
         public ICollection<BodyMeasurement> BodyMeasurements { get; set; } = new List<BodyMeasurement>();
         public ICollection<BodyWeightEntry> BodyWeightEntries { get; set; } = new List<BodyWeightEntry>();
+        public ICollection<Workout> Workouts { get; set; } = new List<Workout>();
 
     }
 }
