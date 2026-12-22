@@ -6,24 +6,23 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace GymBody.Application.Features.User
+namespace GymBody.Application.Features.Users
 {
-    public class GetMyProfileQueryHandler : IRequestHandler<GetMyProfileQuery , UserProfileDto>
+    public class GetUserByNameQueryHandler : IRequestHandler<GetUserByNameQuery , UserProfileDto>
     {
-        private readonly ICurrentUserService _currentUserService;
         private readonly IApplicationDbContext _context;
-        public GetMyProfileQueryHandler( ICurrentUserService currentUserService, IApplicationDbContext context)
+        public GetUserByNameQueryHandler(IApplicationDbContext context)
         {
             _context = context;
-            _currentUserService = currentUserService;
         }
-        public async Task<UserProfileDto> Handle(GetMyProfileQuery query ,CancellationToken cancellationToken)
+        public async Task<UserProfileDto> Handle(GetUserByNameQuery request , CancellationToken cancellationToken)
         {
-            var profil = await _context.UserProfiles.FirstOrDefaultAsync(u => u.UserId == _currentUserService.UserId);
+            var profil = await _context.UserProfiles.FirstOrDefaultAsync(p => p.UserName == request.UserName, cancellationToken);
             return new UserProfileDto
             {
                 UserName = profil?.UserName ?? "",
                 Bio = profil?.Bio ?? "",
+                AvatarUrl = profil?.AvatarUrl ?? "",
                 FollowersCount = profil?.FollowersCount ?? 0,
                 FollowingCount = profil?.FollowingCount ?? 0,
                 PostCount = profil?.PostsCount ?? 0

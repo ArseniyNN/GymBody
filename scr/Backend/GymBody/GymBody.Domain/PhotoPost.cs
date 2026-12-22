@@ -11,7 +11,7 @@ namespace GymBody.Domain
         public string Url { get; set; } = "";
         public string Caption { get; set; } = "";
         public PostVisibility Visibility { get; set; } = PostVisibility.Private;
-        public DateTime CreateAt { get; set; } = DateTime.UtcNow;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public Guid UserId { get; set; }
         public User User { get; set; } = null!;
     }

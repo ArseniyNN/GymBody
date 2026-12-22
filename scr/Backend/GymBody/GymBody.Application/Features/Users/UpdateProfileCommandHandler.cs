@@ -6,7 +6,7 @@ using GymBody.Application.Interfaces;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace GymBody.Application.Features.User
+namespace GymBody.Application.Features.Users
 {
     public class UpdateProfileCommandHandler : IRequestHandler<UpdateProfileCommand, UserProfileDto> 
     {

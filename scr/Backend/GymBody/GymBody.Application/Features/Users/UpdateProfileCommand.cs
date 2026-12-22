@@ -4,7 +4,7 @@ using System.Text;
 using GymBody.Application.DTOs;
 using MediatR;
 
-namespace GymBody.Application.Features.User
+namespace GymBody.Application.Features.Users
 {
     public class UpdateProfileCommand : IRequest<UserProfileDto>
     {

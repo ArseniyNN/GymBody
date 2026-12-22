@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace GymBody.Application.Features.User
+namespace GymBody.Application.Features.Users
 {
     public class GetUserByNameQuery : IRequest<UserProfileDto>
     {
