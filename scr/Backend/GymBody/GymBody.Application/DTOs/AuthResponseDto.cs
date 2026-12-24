@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GymBody.Domain;
+using System;
 using System.Collections.Generic;
 using System.Text;
 

@@ -13,6 +13,6 @@ namespace GymBody.Application.Features.PhotoPosts
         public Stream FileStream { get; set; } = null!;
         public string FileName { get; set; } = "";
         public string Caption { get; set; } = "";
-        public PostVisibility Visibility { get; set; }
+        public PostVisibility Visibility { get; set; } = PostVisibility.Private;
     }
 }

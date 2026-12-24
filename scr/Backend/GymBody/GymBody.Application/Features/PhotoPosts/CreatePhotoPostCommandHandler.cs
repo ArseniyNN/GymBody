@@ -42,7 +42,7 @@ namespace GymBody.Application.Features.PhotoPosts
                 Url = filePath,
                 Caption = command.Caption,
                 Visibility = command.Visibility,
-                CteatedAt = DateTime.UtcNow
+                CreatedAt = DateTime.UtcNow
             };
         }
     }

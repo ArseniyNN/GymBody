@@ -22,7 +22,7 @@ namespace GymBody.Application.Features.Auth
         public async Task<AuthResponseDto> Handle (GoogleLoginCommand command , CancellationToken cancellationToken)
         {
             var payload = await GoogleJsonWebSignature.ValidateAsync(command.GoogleToken);
-            var user = await _context.Users.FirstOrDefaultAsync(u => u.GoogleSubject == payload.Subject);
+            var user = await _context.Users.Include(u=>u.UserProfile).FirstOrDefaultAsync(u => u.GoogleSubject == payload.Subject , cancellationToken);
             if(user == null)
             {
                 var profile = new UserProfile()
@@ -37,7 +37,6 @@ namespace GymBody.Application.Features.Auth
                     UserProfile = profile
                 };
                 await _context.Users.AddAsync(user);
-                await _context.UserProfiles.AddAsync(profile);
                 await _context.SaveChangesAsync(cancellationToken);
             }
             var accessToken = await _jwtTokenService.GenerateAccessTokenAsync(user);
@@ -49,7 +48,7 @@ namespace GymBody.Application.Features.Auth
                 UserName = user.UserProfile?.UserName ?? "",
                 AvatarUrl = user.UserProfile?.AvatarUrl ?? "",
                 AccessToken = accessToken,
-                RefreshToken = refreshToken
+                RefreshToken = refreshToken.Token
             };
         }
     }

@@ -1,4 +1,4 @@
-﻿using GymBody.Application.Features.User;
+﻿using GymBody.Application.Features.Users;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;

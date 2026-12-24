@@ -10,6 +10,6 @@ namespace GymBody.Application.DTOs
         public string Url { get; set; } = "";
         public string Caption { get; set; } = "";
         public PostVisibility Visibility { get; set; } = PostVisibility.Private;
-        public DateTime CteatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 }
