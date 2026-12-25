@@ -22,7 +22,13 @@ namespace GymBody.Application.Features.Users
         {
                 var profil = await _context.UserProfiles.FirstOrDefaultAsync(a => a.UserId == _currentUserService.UserId  , cancellationToken);
                 if(profil != null)
+                { 
+                var isTaken = await _context.UserProfiles.AnyAsync(u => u.UserName == request.UserName && u.UserId != _currentUserService.UserId,
+                    cancellationToken);
+                if (isTaken)
                 {
+                    throw new InvalidOperationException("Дружище , этот ник уже занят, придумай чёт новое");
+                }
                     profil.UserName = request.UserName;
                     profil.Bio = request.Bio;
                     profil.AvatarUrl = request.AvatarUrl;

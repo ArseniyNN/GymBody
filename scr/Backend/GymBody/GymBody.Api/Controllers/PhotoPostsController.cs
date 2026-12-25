@@ -38,5 +38,12 @@ namespace GymBody.Api.Controllers
             return NoContent();
             
         }
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdatePhotoPost([FromBody] UpdatePhotoPostCommand command ,Guid id)
+        {
+            command.Id = id;
+            var result = _mediator.Send(command);
+            return Ok(result);
+        }
     }
 }

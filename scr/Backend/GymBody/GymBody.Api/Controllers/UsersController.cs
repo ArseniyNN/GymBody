@@ -1,4 +1,5 @@
-﻿using GymBody.Application.Features.Users;
+﻿using GymBody.Application.Features.PhotoPosts;
+using GymBody.Application.Features.Users;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -37,7 +38,13 @@ namespace GymBody.Api.Controllers
             var result = await _mediator.Send(query);
             if(result == null) return NotFound();
             return Ok(result);
-
+        }
+        [HttpGet("{username}/photos")]
+        public async Task<IActionResult> GetPhotoPostsByName(string username)
+        {
+            var request = new GetPhotoPostsByNameQuery() { UserName = username };
+            var result = await _mediator.Send(request);
+            return Ok(result);
         }
     }
 }
