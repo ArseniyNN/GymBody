@@ -17,7 +17,7 @@ namespace GymBody.Api.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreatePhotoPost([FromForm] IFormFile file, string caption , PostVisibility postVisibility)
+        public async Task<IActionResult> CreatePhotoPost([FromForm ] IFormFile file, string caption , PostVisibility postVisibility)
         {
              CreatePhotoPostCommand command = new CreatePhotoPostCommand() 
              {
@@ -43,6 +43,13 @@ namespace GymBody.Api.Controllers
         {
             command.Id = id;
             var result = _mediator.Send(command);
+            return Ok(result);
+        }
+        [HttpGet("explore")]
+        public async Task<IActionResult> GetExploreFeed()
+        {
+            var explore = new GetExploreFeedQuery();
+            var result = await _mediator.Send(explore);
             return Ok(result);
         }
     }
