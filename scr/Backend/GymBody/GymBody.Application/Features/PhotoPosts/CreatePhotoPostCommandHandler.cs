@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using GymBody.Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace GymBody.Application.Features.PhotoPosts
 {
@@ -35,6 +36,8 @@ namespace GymBody.Application.Features.PhotoPosts
                 UserId = _currentUserService?.UserId ?? throw new UnauthorizedAccessException(),
                 CreatedAt = DateTime.UtcNow
             };
+            var user = await _context.UserProfiles.FirstOrDefaultAsync(u=>u.UserId == _currentUserService.UserId,cancellationToken);
+            if (user != null) { user.PostsCount++; }
             await _context.PhotoPosts.AddAsync(post);
             await _context.SaveChangesAsync(cancellationToken);
             return new PhotoPostDto

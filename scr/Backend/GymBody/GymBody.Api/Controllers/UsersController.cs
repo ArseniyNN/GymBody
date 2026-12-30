@@ -1,4 +1,5 @@
-﻿using GymBody.Application.Features.PhotoPosts;
+﻿using GymBody.Application.Features.Follows;
+using GymBody.Application.Features.PhotoPosts;
 using GymBody.Application.Features.Users;
 using MediatR;
 using Microsoft.AspNetCore.Http;
@@ -44,6 +45,22 @@ namespace GymBody.Api.Controllers
         {
             var request = new GetPhotoPostsByNameQuery() { UserName = username };
             var result = await _mediator.Send(request);
+            return Ok(result);
+        }
+
+        [HttpPost("{username}/follow")]
+        public async Task<IActionResult> FollowUser(string username)
+        {
+            var command = new FollowUserCommand() { UserName=username };
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+
+        [HttpDelete("{username}/unfollow")]
+        public async Task<IActionResult> UnfollowUser(string username)
+        {
+            var command = new UnfollowUserCommand() { UserName=username };
+            var result = await _mediator.Send(command);
             return Ok(result);
         }
     }

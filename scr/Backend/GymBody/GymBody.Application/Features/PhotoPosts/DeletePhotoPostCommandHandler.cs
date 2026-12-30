@@ -33,6 +33,8 @@ namespace GymBody.Application.Features.PhotoPosts
             }
             await _fileStorageService.DeleteFileAsync(post.Url, cancellationToken);
             _context.PhotoPosts.Remove(post);
+            var user = await _context.UserProfiles.FirstOrDefaultAsync(u => u.UserId == _currentUserService.UserId, cancellationToken);
+            if(user != null) { user.PostsCount--; }
             await _context.SaveChangesAsync(cancellationToken);
             return true;
         }

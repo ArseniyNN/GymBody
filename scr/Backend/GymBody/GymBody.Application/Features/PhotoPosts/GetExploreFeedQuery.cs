@@ -1,10 +1,12 @@
-﻿using System;
+﻿using GymBody.Application.DTOs;
+using MediatR;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace GymBody.Application.Features.PhotoPosts
 {
-    internal class GetExploreFeedQuery
+    public class GetExploreFeedQuery : IRequest<List<ExplorePostDto>>
     {
     }
 }
